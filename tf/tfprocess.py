@@ -773,8 +773,7 @@ class TFProcess:
         if self.wdl:
             mse_loss = self.mse_loss_fn(self.qMix(z, q), value)
         else:
-            # Training loss is already MSE in this branch (value_mse_loss,
-            # computed above); reuse it instead of leaving mse_loss unbound.
+            value_loss = self.value_loss_fn(self.qMix(z, q), value)
             mse_loss = value_mse_loss
         metrics = [
             policy_loss,
