@@ -774,6 +774,7 @@ class TFProcess:
             mse_loss = self.mse_loss_fn(self.qMix(z, q), value)
         else:
             value_loss = self.value_loss_fn(self.qMix(z, q), value)
+            mse_loss = value_mse_loss
         metrics = [
             policy_loss,
             value_loss,
